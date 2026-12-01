@@ -95,7 +95,7 @@ const getAuthorizationsById = async (ctx) => {
     const sourceFspId = ctx.request.headers['fspiop-source'];
     const authId = ctx.state.path.params.ID;
     // kick off an asyncronous operation to handle the request
-    (async () => {
+    void (async () => {
         try {
             // use the transfers model to execute asynchronous stages with the switch
             const model = createInboundTransfersModel(ctx);
@@ -127,7 +127,7 @@ const getParticipantsByTypeAndId = async (ctx) => {
     const idValue = ctx.state.path.params.ID;
     const subIdValue = ctx.state.path.params.SubId;
     // kick off an asynchronous operation to handle the request
-    (async () => {
+    void (async () => {
         try {
             // use the transfers model to execute asynchronous stages with the switch
             const model = createInboundTransfersModel(ctx);
@@ -160,7 +160,7 @@ const getPartiesByTypeAndId = async (ctx) => {
     const idValue = ctx.state.path.params.ID;
     const subIdValue = ctx.state.path.params.SubId;
     // kick off an asyncronous operation to handle the request
-    (async () => {
+    void (async () => {
         try {
             // use the transfers model to execute asynchronous stages with the switch
             const model = createInboundTransfersModel(ctx);
@@ -213,7 +213,7 @@ const postQuotes = async (ctx) => {
     quoteRequest.headers = { ...ctx.request.headers };
 
     // kick off an asyncronous operation to handle the request
-    (async () => {
+    void (async () => {
         try {
             // use the transfers model to execute asynchronous stages with the switch
             const model = createInboundTransfersModel(ctx);
@@ -253,7 +253,7 @@ const postTransfers = async (ctx) => {
         headers: { ...ctx.request.headers },
     };
     // kick off an asyncronous operation to handle the request
-    (async () => {
+    void (async () => {
         try {
             // use the transfers model to execute asynchronous stages with the switch
             const model = createInboundTransfersModel(ctx);
@@ -283,7 +283,7 @@ const getTransfersById = async (ctx) => {
     const sourceFspId = ctx.request.headers['fspiop-source'];
     const transferId = ctx.state.path.params.ID;
     // kick off an asyncronous operation to handle the request
-    (async () => {
+    void (async () => {
         try {
             // use the transfers model to execute asynchronous stages with the switch
             const model = createInboundTransfersModel(ctx);
@@ -314,7 +314,7 @@ const postTransactionRequests = async (ctx) => {
     const sourceFspId = ctx.request.headers['fspiop-source'];
     const transactionRequest = { ...ctx.request.body };
     // kick off an asyncronous operation to handle the request
-    (async () => {
+    void (async () => {
         try {
             // use the transfers model to execute asynchronous stages with the switch
             const model = createInboundTransfersModel(ctx);
@@ -592,7 +592,7 @@ const getQuoteById = async (ctx) => {
     const sourceFspId = ctx.request.headers['fspiop-source'];
     const quoteId = ctx.state.path.params.ID;
     // kick off an asyncronous operation to handle the request
-    (async () => {
+    void (async () => {
         try {
             // use the transfers model to execute asynchronous stages with the switch
             const model = createInboundTransfersModel(ctx);
@@ -610,8 +610,8 @@ const getQuoteById = async (ctx) => {
     })();
 
     // Note that we will have passed request validation, JWS etc... by this point
-    // so it is safe to return 200
-    ctx.response.status = ReturnCodes.OK.CODE;
+    // so it is safe to return 202
+    ctx.response.status = ReturnCodes.ACCEPTED.CODE;
 
 };
 
@@ -634,7 +634,7 @@ const putTransactionRequestsById = async (ctx) => {
             headers: { ...ctx.request.headers },
         };
         // kick off an asyncronous operation to handle the request
-        (async () => {
+        void (async () => {
             try {
                 // use the transfers model to execute asynchronous stages with the switch
                 const model = createInboundTransfersModel(ctx);
@@ -736,7 +736,7 @@ const patchTransfersById = async (ctx) => {
     const model = createInboundTransfersModel(ctx);
 
     // kick off an asynchronous operation to handle the request
-    (async () => {
+    void (async () => {
         try {
             // sends notification to the payee fsp
             const response = await model.sendNotificationToPayee(req.data, idValue);
@@ -833,7 +833,7 @@ const getBulkQuotesById = async (ctx) => {
     const sourceFspId = ctx.request.headers['fspiop-source'];
     const bulkQuoteId = ctx.state.path.params.ID;
     // kick off an asyncronous operation to handle the request
-    (async () => {
+    void (async () => {
         try {
             // use the transfers model to execute asynchronous stages with the switch
             const model = createInboundTransfersModel(ctx);
@@ -863,7 +863,7 @@ const getBulkQuotesById = async (ctx) => {
 const postBulkQuotes = async (ctx) => {
     const sourceFspId = ctx.request.headers['fspiop-source'];
     const bulkQuoteRequest = { ...ctx.request.body };
-    (async () => {
+    void (async () => {
         try {
             // use the transfers model to execute asynchronous stages with the switch
             const model = createInboundTransfersModel(ctx);
@@ -928,7 +928,7 @@ const getBulkTransfersById = async (ctx) => {
     const sourceFspId = ctx.request.headers['fspiop-source'];
     const bulkTransferId = ctx.state.path.params.ID;
     // kick off an asyncronous operation to handle the request
-    (async () => {
+    void (async () => {
         try {
             // use the transfers model to execute asynchronous stages with the switch
             const model = createInboundTransfersModel(ctx);
@@ -958,7 +958,7 @@ const getBulkTransfersById = async (ctx) => {
 const postBulkTransfers = async (ctx) => {
     const sourceFspId = ctx.request.headers['fspiop-source'];
     const bulkPrepareRequest = { ...ctx.request.body };
-    (async () => {
+    void (async () => {
         try {
             // use the transfers model to execute asynchronous stages with the switch
             const model = createInboundTransfersModel(ctx);
@@ -1096,7 +1096,7 @@ const patchFxTransfersById = async (ctx) => {
     const data = { ...ctx.request.body };
     const idValue = ctx.state.path.params.ID;
 
-    (async () => {
+    void (async () => {
         const model = createInboundTransfersModel(ctx);
         try {
             const response = await model.sendFxPutNotificationToBackend(data, idValue);
