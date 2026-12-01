@@ -1,4 +1,11 @@
 # Changelog: [mojaloop/sdk-scheme-adapter](https://github.com/mojaloop/sdk-scheme-adapter)
+### [24.20.2](https://github.com/mojaloop/sdk-scheme-adapter/compare/v24.20.1...v24.20.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* return 202 instead of 200 from GET /quotes/{ID} ([#3389](https://github.com/mojaloop/sdk-scheme-adapter/issues/3389)) ([#689](https://github.com/mojaloop/sdk-scheme-adapter/issues/689)) ([9d2c44f](https://github.com/mojaloop/sdk-scheme-adapter/commit/9d2c44ff44210326e04a5c50631335913a42ea79))
+
 ### [24.20.1](https://github.com/mojaloop/sdk-scheme-adapter/compare/v24.20.0...v24.20.1) (2026-11-24)
 
 
